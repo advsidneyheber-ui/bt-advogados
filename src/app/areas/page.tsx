@@ -2,6 +2,8 @@
 
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
+import Link from "next/link";
+import Image from "next/image";
 
 type AreaAtuacao = {
   id: string;
@@ -131,10 +133,12 @@ export default function Areas() {
     <main className="relative w-full min-h-screen flex flex-col items-center justify-start bg-gray-900 overflow-hidden text-white">
       {/* Fundo */}
       <div className="fixed inset-0 z-0">
-        <img
+        <Image
           src="/images/pessoas-trabalhando2.png"
           alt="Equipe trabalhando - fundo institucional"
-          className="w-full h-full object-cover brightness-[0.6]"
+          fill
+          className="object-cover brightness-[0.6]"
+          priority
         />
         <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/25 to-black/70" />
       </div>
@@ -142,10 +146,13 @@ export default function Areas() {
       {/* Cabeçalho */}
       <header className="fixed top-0 left-0 w-full flex justify-between items-start p-6 sm:p-8 z-40">
         <div className="relative w-36 h-auto sm:w-48">
-          <img
+          <Image
             src="/images/logo3dd.png"
             alt="Logo Bertogna Takehisa Advogados"
+            width={180}
+            height={75}
             className="object-contain w-full h-auto max-h-48"
+            priority
           />
         </div>
 
@@ -156,21 +163,9 @@ export default function Areas() {
           aria-expanded={menuOpen}
           aria-controls="menu-lateral"
         >
-          <div
-            className={`w-8 h-1 bg-white mb-1.5 rounded transition-all duration-300 ${
-              menuOpen ? "rotate-45 translate-y-2.5" : ""
-            }`}
-          ></div>
-          <div
-            className={`w-8 h-1 bg-white mb-1.5 rounded transition-all duration-300 ${
-              menuOpen ? "opacity-0" : ""
-            }`}
-          ></div>
-          <div
-            className={`w-8 h-1 bg-white rounded transition-all duration-300 ${
-              menuOpen ? "-rotate-45 -translate-y-2.5" : ""
-            }`}
-          ></div>
+          <div className={`w-8 h-1 bg-white mb-1.5 rounded transition-all duration-300 ${menuOpen ? "rotate-45 translate-y-2.5" : ""}`} />
+          <div className={`w-8 h-1 bg-white mb-1.5 rounded transition-all duration-300 ${menuOpen ? "opacity-0" : ""}`} />
+          <div className={`w-8 h-1 bg-white rounded transition-all duration-300 ${menuOpen ? "-rotate-45 -translate-y-2.5" : ""}`} />
         </button>
       </header>
 
@@ -188,11 +183,11 @@ export default function Areas() {
                       backdrop-blur-sm text-white z-50 flex flex-col items-center justify-center shadow-2xl"
           >
             <ul className="flex flex-col space-y-6 font-[Cambria] text-lg text-center">
-              <li><a href="/" className="hover:text-blue-400 transition-colors">Início</a></li>
-              <li><a href="/apresentacao" className="hover:text-blue-400 transition-colors">Apresentação</a></li>
-              <li><a href="/areas" className="hover:text-blue-400 transition-colors">Áreas de Atuação</a></li>
-              <li><a href="/equipe" className="hover:text-blue-400 transition-colors">Profissionais</a></li>
-              <li><a href="/contato" className="hover:text-blue-400 transition-colors">Contato</a></li>
+              <li><Link href="/" className="hover:text-blue-400 transition-colors">Início</Link></li>
+              <li><Link href="/apresentacao" className="hover:text-blue-400 transition-colors">Apresentação</Link></li>
+              <li><Link href="/areas" className="hover:text-blue-400 transition-colors">Áreas de Atuação</Link></li>
+              <li><Link href="/equipe" className="hover:text-blue-400 transition-colors">Profissionais</Link></li>
+              <li><Link href="/contato" className="hover:text-blue-400 transition-colors">Contato</Link></li>
             </ul>
           </motion.nav>
         )}
@@ -218,9 +213,11 @@ export default function Areas() {
               className="flex flex-col items-center text-center max-w-[160px] cursor-pointer"
             >
               <div className="p-4 rounded-full bg-white/10 hover:bg-white/20 transition-all duration-300 shadow-lg mb-3">
-                <img
+                <Image
                   src={`/images/${icon}`}
                   alt={label}
+                  width={48}
+                  height={48}
                   className="object-contain w-12 h-12"
                 />
               </div>

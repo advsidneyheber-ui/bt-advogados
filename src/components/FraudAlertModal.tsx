@@ -3,6 +3,8 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
 
 export default function FraudAlertModal() {
   const [open, setOpen] = useState(false);
@@ -49,16 +51,16 @@ export default function FraudAlertModal() {
 
             {/* Logo centralizado */}
             <div className="flex justify-center mb-4">
-              <img
-                src="/images/logo3dd.png"
-                alt="Logo Bertogna Takehisa Advogados"
-                className="w-40 h-auto object-contain"
-                onError={(e) => {
-                  e.currentTarget.onerror = null;
-                  e.currentTarget.src =
-                    "https://placehold.co/180x60/2A363A/FFFFFF?text=Logo";
-                }}
-              />
+              <div className="relative w-40 h-auto">
+                <Image
+                  src="/images/logo3dd.png"
+                  alt="Logo Bertogna Takehisa Advogados"
+                  width={160}
+                  height={60}
+                  className="object-contain"
+                  priority
+                />
+              </div>
             </div>
 
             {/* Título em vermelho carmesim */}
@@ -82,12 +84,12 @@ export default function FraudAlertModal() {
 
             {/* Botões */}
             <div className="mt-6 flex justify-center gap-3">
-              <a
+              <Link
                 href="/contato"
                 className="inline-flex items-center justify-center rounded-xl border border-neutral-600 bg-neutral-100 px-4 py-2 text-sm font-semibold text-neutral-900 transition hover:bg-white"
               >
                 Ver canais oficiais
-              </a>
+              </Link>
               <button
                 onClick={handleClose}
                 className="inline-flex items-center justify-center rounded-xl border border-neutral-700/70 bg-neutral-800/80 px-4 py-2 text-sm font-medium text-neutral-100 hover:bg-neutral-800"

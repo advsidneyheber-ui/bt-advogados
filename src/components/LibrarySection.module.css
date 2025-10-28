@@ -1,0 +1,77 @@
+.container {
+  position: relative;
+  text-align: center;
+  margin: 60px auto;
+}
+
+.library {
+  position: relative;
+  display: inline-block;
+}
+
+.image {
+  border-radius: 8px;
+  max-width: 100%;
+  height: auto;
+}
+
+.booksOverlay {
+  position: absolute;
+  top: 40%;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+  transform: translateY(-50%);
+}
+
+.bookButton {
+  background: transparent;
+  border: none;
+  color: #c8a951;
+  font-family: "Cambria", serif;
+  font-size: 16px;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+.bookButton:hover {
+  transform: scale(1.1);
+  color: #d5b868;
+}
+
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modalContent {
+  background: #fff;
+  color: #333;
+  padding: 30px;
+  border-radius: 10px;
+  width: 400px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+}
+
+.modalContent h2 {
+  color: #3a2e1f;
+  margin-bottom: 10px;
+}
+
+.modalContent button {
+  margin-top: 15px;
+  background: #3a2e1f;
+  color: #fff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 5px;
+  cursor: pointer;
+}
